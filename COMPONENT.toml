@@ -1,0 +1,15 @@
+[component]
+name = "sigmaos-mcookie"
+version = "0.1.0"
+description = "mcookie — generate magic cookies for xauth (util-linux port)"
+kind = "cli_tool"
+status = "implemented"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-mcookie"
+
+[contract]
+provides = ["mcookie"]
+depends_on = []
+
+[maturity]
+level = "beta"
