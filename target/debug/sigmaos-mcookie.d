@@ -1,1 +1,0 @@
-/home/aaryansinghchauhan/sigmaos-work/SigmaOS-mcookie/target/debug/sigmaos-mcookie: /home/aaryansinghchauhan/sigmaos-work/SigmaOS-mcookie/src/lib.rs /home/aaryansinghchauhan/sigmaos-work/SigmaOS-mcookie/src/main.rs
