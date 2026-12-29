@@ -1,4 +1,4 @@
-# SigmaOS-SigmaOS-mcookie
+# SigmaOS-mcookie
 
 `mcookie` — generate magic cookies for xauth. Faithful Rust port of
 util-linux `mcookie(1)` (util-linux 2.41.x).
