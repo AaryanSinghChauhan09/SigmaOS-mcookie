@@ -525,7 +525,7 @@ mod tests {
         assert_eq!(parse_size("4096"), Ok(4096));
         assert_eq!(parse_size("010"), Ok(8)); // octal via strtoumax base 0
         assert_eq!(parse_size("0x2"), Ok(2)); // hex
-        // "08": strtoumax gives 0 ending at '8'; '8' is not a suffix -> EINVAL
+                                              // "08": strtoumax gives 0 ending at '8'; '8' is not a suffix -> EINVAL
         assert_eq!(parse_size("08"), Err(EINVAL));
         assert_eq!(parse_size("1K"), Ok(1024));
         assert_eq!(parse_size("1KB"), Ok(1000));
