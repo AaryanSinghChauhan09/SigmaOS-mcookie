@@ -1,4 +1,4 @@
-# AGENTS.md — mcookie
+# AGENTS.md — SigmaOS-mcookie
 
 ## Build & Test
 
