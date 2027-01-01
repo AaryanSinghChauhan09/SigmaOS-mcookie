@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: SigmaOS component: mcookie — generate magic cookies for xauth (util-linux port)
- SigmaOS component: mcookie — generate magic cookies for xauth (util-linux port)
+ SigmaOS component: SigmaOS component: mcookie — generate magic cookies for xauth (util-linux port)
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
