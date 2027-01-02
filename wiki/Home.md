@@ -1,18 +1,51 @@
 # SigmaOS-mcookie
 
-Generate magic cookies for xauth: MD5 over seed files (4096B/file default, --max-size), NUL separators, 128 getrandom bytes, -v byte counts, strtosize-faithful -m parsing (util-linux mcookie port)
+mcookie — generate magic cookies for xauth (util-linux port)
 
-## Overview
-
-`SigmaOS-mcookie` — Generate magic cookies for xauth: MD5 over seed files (4096B/file default, --max-size), NUL separators, 128 getrandom bytes, -v byte counts, strtosize-faithful -m parsing (util-linux mcookie port). It follows the fleet-wide
-engineering principles: single responsibility, fail-fast errors, secure
-defaults, AAA-tested code, and SigmaOS identity only.
+**Status:** beta · GPL-3.0-or-later
 
 ## Component Contract
 
-See `COMPONENT.toml` for the machine-readable contract (`provides`,
-`depends_on`, maturity). See `AGENTS.md` for agent/contributor rules.
+- **Provides:** `mcookie`
+- **Depends on:** none declared
+
+## Overview
+
+`mcookie` — generate magic cookies for xauth. Faithful Rust port of
+util-linux `mcookie(1)` (util-linux 2.41.x).
+
+## Features
+
+- `-f/--file <file>` seed files (repeatable; `-` reads stdin), each
+  contributing up to 4096 bytes (or `--max-size`) plus a NUL separator
+  to an MD5 context
+- `-m/--max-size <num>` `strtosize`/`ul_parse_size` semantics
+  (K/M/G… KiB/MiB…, decimal fractions, base-0 strtoumax: octal/hex)
+- `-v/--verbose` per-source byte counts on stderr
+- 128 bytes from `getrandom(2)` mixed into the digest; output is 32
+  lowercase hex chars
+- Permuting `getopt_long` with unique-prefix abbreviation, ambiguity
+  diagnostics, and util-linux-faithful error/warn formats
+
+## Build & test
+
+```sh
+cargo build
+cargo test
+cargo clippy --all-targets -- -D warnings
+cargo fmt --check
+```
+
+## Differential verification
+
+vs `/usr/bin/mcookie` (util-linux 2.41.3): all deterministic paths
+byte-identical (help, version, every error/warning, verbose byte
+counts, getopt diagnostics); cookie stdout verified as 32-hex with
+matching presence/absence.
 
 ## See Also
 
-- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector and registry
+- [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-mcookie)
+- [README](../README.md) · [AGENTS](../AGENTS.md) · [COMPONENT.toml](../COMPONENT.toml)
+- [SigmaOS Fleet Registry](https://github.com/AaryanSinghChauhan09/SigmaOS)
+- [SigmaOS Documentation](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
