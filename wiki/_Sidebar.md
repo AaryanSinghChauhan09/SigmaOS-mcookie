@@ -1,6 +1,7 @@
 ## SigmaOS-mcookie
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-mcookie — Development Plan
 - [mcookie_Wiki](mcookie_Wiki.md) — SigmaOS-mcookie Component Wiki
 
 ## Fleet
